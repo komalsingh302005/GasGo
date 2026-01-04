@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GasGo - Premium LPG Delivery Service</title>
+    <link rel="stylesheet" href="styles.css">
+<script type="module" src="main.js"></script>
+</head>
+<body>
+    <!-- NAVIGATION -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <span class="nav-logo">🔥</span>
+                <span class="nav-title">GasGo</span>
+            </div>
+            <div class="nav-links">
+                <a href="#home" class="nav-link">Home</a>
+                <a href="#about" class="nav-link">About Us</a>
+            </div>
+            <div class="nav-auth">
+                <button class="nav-btn nav-btn-primary" onclick="scrollToAuth()">Book Now</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HOME SECTION -->
+    <section id="home" class="hero-section">
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1 class="hero-title">Your Trusted LPG Partner</h1>
+                <p class="hero-subtitle">Fast, Safe & Reliable Gas Cylinder Delivery at Your Doorstep</p>
+                <div class="hero-features">
+                    <div class="feature-badge">
+                        <span class="feature-icon">⚡</span>
+                        <span>24-48 Hours Delivery</span>
+                    </div>
+                    <div class="feature-badge">
+                        <span class="feature-icon">✓</span>
+                        <span>Verified & Safe</span>
+                    </div>
+                    <div class="feature-badge">
+                        <span class="feature-icon">💰</span>
+                        <span>Best Prices</span>
+                    </div>
+                </div>
+                <button class="cta-button" onclick="scrollToAuth()">
+                    Book Your Cylinder Now
+                    <span class="arrow">→</span>
+                </button>
+            </div>
+            <div class="hero-image">
+                <div class="cylinder-illustration">
+                    <div class="cylinder-3d">
+                        <div class="cylinder-top"></div>
+                        <div class="cylinder-body"></div>
+                        <div class="cylinder-bottom"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT US SECTION -->
+    <section id="about" class="about-section">
+        <div class="section-container">
+            <div class="section-header">
+                <h2 class="section-title">About GasGo</h2>
+                <p class="section-subtitle">Leading the way in safe and efficient LPG delivery</p>
+            </div>
+            <div class="about-grid">
+                <div class="about-card">
+                    <div class="about-icon">🎯</div>
+                    <h3>Our Mission</h3>
+                    <p>To provide safe, reliable, and timely LPG delivery services to every household and business, ensuring uninterrupted energy supply for cooking and heating needs.</p>
+                </div>
+                <div class="about-card">
+                    <div class="about-icon">👁️</div>
+                    <h3>Our Vision</h3>
+                    <p>To become India's most trusted LPG delivery platform, revolutionizing the way people access cooking gas with technology-driven solutions.</p>
+                </div>
+                <div class="about-card">
+                    <div class="about-icon">⭐</div>
+                    <h3>Our Values</h3>
+                    <p>Safety first, customer satisfaction, transparency in pricing, environmental responsibility, and commitment to excellence in every delivery.</p>
+                </div>
+            </div>
+            <div class="stats-row">
+                <div class="stat-item">
+                    <div class="stat-number">50K+</div>
+                    <div class="stat-label">Happy Customers</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">100K+</div>
+                    <div class="stat-label">Cylinders Delivered</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">15+</div>
+                    <div class="stat-label">Cities Covered</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">4.8★</div>
+                    <div class="stat-label">Customer Rating</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AUTH SECTION -->
+    <section id="auth" class="auth-section">
+        <div class="auth-container">
+            <div class="auth-wrapper">
+                <div class="user-type-selector">
+                    <div class="user-type-card selected" onclick="selectUserType('user')">
+                        <div class="icon">👤</div>
+                        <h3>Customer Login</h3>
+                        <p>Book your cylinder</p>
+                    </div>
+                    <div class="user-type-card" onclick="selectUserType('admin')">
+                        <div class="icon">⚙️</div>
+                        <h3>Admin Panel</h3>
+                        <p>Manage bookings</p>
+                    </div>
+                </div>
+
+                <!-- LOGIN FORM -->
+                <div id="loginForm">
+                    <h2 class="form-title">Welcome Back! 👋</h2>
+                    <div class="alert alert-error" id="loginError"></div>
+                    
+                    <form onsubmit="handleLogin(event)">
+                        <div class="form-group">
+                            <label>📧 Email Address</label>
+                            <input type="email" id="loginEmail" required placeholder="your.email@example.com">
+                        </div>
+                        <div class="form-group">
+                            <label>🔒 Password</label>
+                            <input type="password" id="loginPassword" required placeholder="Enter your password">
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-block">
+                            <span id="loginBtnText">Login to Account</span>
+                        </button>
+                        <p class="form-switch">
+                            Don't have an account? 
+                            <a href="#" onclick="showRegister(); return false;">Register Now →</a>
+                        </p>
+                        <div class="demo-accounts">
+                            <p class="demo-title">🎯 Demo Accounts:</p>
+                            <p class="demo-account" onclick="fillDemoUser()">👤 User: user@demo.com / demo123</p>
+                            <p class="demo-account" onclick="fillDemoAdmin()">⚙️ Admin: admin@demo.com / demo123</p>
+                            <p class="demo-note">💡 Click to auto-fill</p>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- REGISTER FORM -->
+                <div id="registerForm" class="hidden">
+                    <h2 class="form-title">Create Account 🚀</h2>
+                    <div class="alert alert-success" id="registerSuccess"></div>
+                    <div class="alert alert-error" id="registerError"></div>
+                    
+                    <form onsubmit="handleRegister(event)">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>First Name</label>
+                                <input type="text" id="regFirstName" required placeholder="Rajesh">
+                            </div>
+                            <div class="form-group">
+                                <label>Last Name</label>
+                                <input type="text" id="regLastName" required placeholder="Kumar">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>📧 Email</label>
+                            <input type="email" id="regEmail" required placeholder="rajesh.kumar@gmail.com">
+                        </div>
+                        <div class="form-group">
+                            <label>📱 Phone Number</label>
+                            <input type="tel" id="regPhone" required placeholder="+91 98765 43210" pattern="[0-9+\s\-()]{10,15}">
+                        </div>
+                        <div class="form-group">
+                            <label>🏠 Complete Address</label>
+                            <textarea id="regAddress" rows="3" required placeholder="House No, Street, Area, City, State - PIN"></textarea>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>🔒 Password</label>
+                                <input type="password" id="regPassword" required minlength="6" placeholder="Min 6 characters">
+                            </div>
+                            <div class="form-group">
+                                <label>🔒 Confirm Password</label>
+                                <input type="password" id="regConfirmPassword" required placeholder="Re-enter password">
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-block">
+                            <span id="registerBtnText">Create My Account</span>
+                        </button>
+                        <p class="form-switch">
+                            Already have an account? 
+                            <a href="#" onclick="showLogin(); return false;">← Login Here</a>
+                        </p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-simple">
+            <div class="footer-brand">
+                <h3>🔥 GasGo</h3>
+                <p>Fast, Safe & Reliable LPG Delivery</p>
+            </div>
+            <div class="footer-contact">
+                <p>📞 +91 1800-123-4567</p>
+                <p>📧 support@gasgo.com</p>
+            </div>
+            <div class="footer-copy">
+                <p>&copy; 2026 GasGo. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- USER PANEL -->
+    <div id="userPanel" class="hidden">
+        <div class="app-container">
+            <div class="sidebar user-sidebar">
+                <div class="user-profile-card">
+                    <div class="user-avatar">👤</div>
+                    <div class="user-name" id="sidebarUserName">Loading...</div>
+                    <div class="user-email" id="sidebarUserEmail">user@example.com</div>
+                </div>
+                
+                <div class="nav-item active" onclick="showUserTab('userDashboard')" data-tab="userDashboard">
+                    <span class="icon">📊</span>
+                    <span>Dashboard</span>
+                </div>
+                <div class="nav-item" onclick="showUserTab('userBooking')" data-tab="userBooking">
+                    <span class="icon">🔥</span>
+                    <span>Book Cylinder</span>
+                </div>
+                <div class="nav-item" onclick="showUserTab('userHistory')" data-tab="userHistory">
+                    <span class="icon">📋</span>
+                    <span>My Bookings</span>
+                </div>
+                <div class="nav-item" onclick="showUserTab('userProfile')" data-tab="userProfile">
+                    <span class="icon">👤</span>
+                    <span>My Profile</span>
+                </div>
+                <div class="nav-item logout-btn" onclick="handleLogout()">
+                    <span class="icon">🚪</span>
+                    <span>Logout</span>
+                </div>
+            </div>
+
+            <div class="main-content user-main">
+                <!-- USER DASHBOARD -->
+                <div id="userDashboard" class="tab-content">
+                    <div class="page-header">
+                        <h1>Welcome back, <span id="dashboardUserName">User</span>! 🎉</h1>
+                        <p>Here's what's happening with your bookings today</p>
+                    </div>
+
+                    <div class="stats-grid">
+                        <div class="stat-card red">
+                            <div class="stat-icon">📦</div>
+                            <div class="stat-info">
+                                <div class="stat-number" id="userTotalBookings">0</div>
+                                <div class="stat-label">Total Bookings</div>
+                            </div>
+                        </div>
+                        <div class="stat-card orange">
+                            <div class="stat-icon">⏳</div>
+                            <div class="stat-info">
+                                <div class="stat-number" id="userPendingOrders">0</div>
+                                <div class="stat-label">Pending</div>
+                            </div>
+                        </div>
+                        <div class="stat-card green">
+                            <div class="stat-icon">✅</div>
+                            <div class="stat-info">
+                                <div class="stat-number" id="userApprovedOrders">0</div>
+                                <div class="stat-label">Approved</div>
+                            </div>
+                        </div>
+                        <div class="stat-card blue">
+                            <div class="stat-icon">💰</div>
+                            <div class="stat-info">
+                                <div class="stat-number">₹<span id="userTotalSpent">0</span></div>
+                                <div class="stat-label">Total Spent</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="section-card">
+                        <h3>📌 Recent Bookings</h3>
+                        <div id="recentActivityUser">
+                            <p class="empty-state">No recent bookings. Click below to book your first cylinder! 🔥</p>
+                        </div>
+                    </div>
+
+                    <div style="text-align: center; margin-top: 30px;">
+                        <button class="btn btn-primary btn-large" onclick="showUserTab('userBooking')">
+                            🔥 Book New Cylinder
+                        </button>
+                    </div>
+                </div>
+
+                <!-- USER BOOKING -->
+                <div id="userBooking" class="tab-content hidden">
+                    <div class="page-header">
+                        <h1>🔥 Book Your LPG Cylinder</h1>
+                        <p>Select your cylinder type and delivery preferences</p>
+                    </div>
+                    
+                    <div class="alert alert-success" id="bookingSuccess"></div>
+                    <div class="alert alert-error" id="bookingError"></div>
+
+                    <form onsubmit="handleBooking(event)">
+                        <div class="section-card">
+                            <h3>Step 1: Select Cylinder Type</h3>
+                            <div class="cylinder-grid">
+                                <div class="cylinder-card" onclick="selectCylinder(this, '5kg', 485)">
+                                    <div class="cylinder-badge">Popular</div>
+                                    <div class="cylinder-icon">⚡</div>
+                                    <h3>5 KG</h3>
+                                    <div class="cylinder-type">Domestic</div>
+                                    <div class="cylinder-desc">Perfect for small families</div>
+                                    <div class="cylinder-price">₹485</div>
+                                    <div class="cylinder-features">
+                                        <span>✓ 2-3 weeks usage</span>
+                                        <span>✓ Lightweight</span>
+                                    </div>
+                                </div>
+                                <div class="cylinder-card featured" onclick="selectCylinder(this, '14.2kg', 803)">
+                                    <div class="cylinder-badge">Best Value</div>
+                                    <div class="cylinder-icon">🔥</div>
+                                    <h3>14.2 KG</h3>
+                                    <div class="cylinder-type">Domestic</div>
+                                    <div class="cylinder-desc">Most popular choice</div>
+                                    <div class="cylinder-price">₹803</div>
+                                    <div class="cylinder-features">
+                                        <span>✓ 4-6 weeks usage</span>
+                                        <span>✓ Best for families</span>
+                                    </div>
+                                </div>
+                                <div class="cylinder-card" onclick="selectCylinder(this, '19kg', 1693)">
+                                    <div class="cylinder-badge">Commercial</div>
+                                    <div class="cylinder-icon">💪</div>
+                                    <h3>19 KG</h3>
+                                    <div class="cylinder-type">Commercial</div>
+                                    <div class="cylinder-desc">For restaurants & hotels</div>
+                                    <div class="cylinder-price">₹1,693</div>
+                                    <div class="cylinder-features">
+                                        <span>✓ Heavy duty</span>
+                                        <span>✓ Long lasting</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="section-card">
+                            <h3>Step 2: Delivery Details</h3>
+                            <div class="form-group">
+                                <label>🏠 Delivery Address</label>
+                                <textarea id="deliveryAddress" rows="3" required></textarea>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>📅 Preferred Delivery Date</label>
+                                    <input type="date" id="deliveryDate" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>📱 Contact Number</label>
+                                    <input type="tel" id="deliveryPhone" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>📝 Special Instructions (Optional)</label>
+                                <textarea id="specialInstructions" rows="2" placeholder="e.g., Ring doorbell twice, Gate code: 1234"></textarea>
+                            </div>
+                        </div>
+
+                        <div class="section-card">
+                            <h3>Step 3: Payment Method</h3>
+                            <div class="payment-grid">
+                                <div class="payment-card" onclick="selectPayment(this, 'cod')">
+                                    <div class="payment-icon">💵</div>
+                                    <h3>Cash on Delivery</h3>
+                                    <p>Pay when you receive</p>
+                                    <span class="payment-badge">Recommended</span>
+                                </div>
+                                <div class="payment-card" onclick="selectPayment(this, 'upi')">
+                                    <div class="payment-icon">📱</div>
+                                    <h3>UPI Payment</h3>
+                                    <p>Scan QR & pay instantly</p>
+                                    <span class="payment-badge">Instant</span>
+                                </div>
+                                <div class="payment-card" onclick="selectPayment(this, 'paytm')">
+                                    <div class="payment-icon">💳</div>
+                                    <h3>Paytm</h3>
+                                    <p>Pay via Paytm wallet</p>
+                                    <span class="payment-badge">Fast</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-success btn-block btn-large">
+                            <span id="bookingBtnText">🚀 Confirm Booking</span>
+                        </button>
+                    </form>
+                </div>
+
+                <!-- USER HISTORY -->
+                <div id="userHistory" class="tab-content hidden">
+                    <div class="page-header">
+                        <h1>📋 My Booking History</h1>
+                        <p>View all your cylinder bookings</p>
+                    </div>
+                    
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Order ID</th>
+                                    <th>Cylinder</th>
+                                    <th>Date</th>
+                                    <th>Delivery</th>
+                                    <th>Amount</th>
+                                    <th>Payment</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="userBookingTable">
+                                <tr>
+                                    <td colspan="7" class="empty-state">No bookings found</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- USER PROFILE -->
+                <div id="userProfile" class="tab-content hidden">
+                    <div class="page-header">
+                        <h1>👤 My Profile</h1>
+                        <p>Manage your account information</p>
+                    </div>
+                    
+                    <div class="alert alert-success" id="profileSuccess"></div>
+
+                    <div class="section-card">
+                        <h3>Personal Information</h3>
+                        <form onsubmit="updateProfile(event)">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>First Name</label>
+                                    <input type="text" id="profileFirstName" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Last Name</label>
+                                    <input type="text" id="profileLastName" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>📧 Email</label>
+                                <input type="email" id="profileEmail" disabled>
+                            </div>
+                            <div class="form-group">
+                                <label>📱 Phone</label>
+                                <input type="tel" id="profilePhone" required>
+                            </div>
+                            <div class="form-group">
+                                <label>🏠 Address</label>
+                                <textarea id="profileAddress" rows="3" required></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary">
+                                <span id="profileBtnText">💾 Update Profile</span>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ADMIN PANEL -->
+    <div id="adminPanel" class="hidden">
+        <div class="app-container">
+            <div class="sidebar admin-sidebar">
+                <div class="admin-profile-card">
+                    <div class="admin-avatar">⚙️</div>
+                    <div class="admin-name">Admin Panel</div>
+                    <div class="admin-role">System Administrator</div>
+                </div>
+                
+                <div class="nav-item active" onclick="showAdminTab('adminDashboard')" data-tab="adminDashboard">
+                    <span class="icon">📊</span>
+                    <span>Dashboard</span>
+                </div>
+                <div class="nav-item" onclick="showAdminTab('adminBookings')" data-tab="adminBookings">
+                    <span class="icon">📦</span>
+                    <span>All Bookings</span>
+                </div>
+                <div class="nav-item" onclick="showAdminTab('adminUsers')" data-tab="adminUsers">
+                    <span class="icon">👥</span>
+                    <span>Manage Users</span>
+                </div>
+                <div class="nav-item logout-btn" onclick="handleLogout()">
+                    <span class="icon">🚪</span>
+                    <span>Logout</span>
+                </div>
+            </div>
+
+            <div class="main-content admin-main">
+                <!-- ADMIN DASHBOARD -->
+                <div id="adminDashboard" class="tab-content">
+                    <div class="page-header">
+                        <h1>⚙️ Admin Dashboard</h1>
+                        <p>System overview and statistics</p>
+                    </div>
+
+                    <div class="stats-grid">
+                        <div class="stat-card red">
+                            <div class="stat-icon">📦</div>
+                            <div class="stat-info">
+                                <div class="stat-number" id="adminTotalBookings">0</div>
+                                <div class="stat-label">Total Bookings</div>
+                            </div>
+                        </div>
+                        <div class="stat-card orange">
+                            <div class="stat-icon">⏳</div>
+                            <div class="stat-info">
+                                <div class="stat-number" id="adminPendingBookings">0</div>
+                                <div class="stat-label">Pending Approvals</div>
+                            </div>
+                        </div>
+                        <div class="stat-card green">
+                            <div class="stat-icon">👥</div>
+                            <div class="stat-info">
+                                <div class="stat-number" id="adminTotalUsers">0</div>
+                                <div class="stat-label">Total Users</div>
+                            </div>
+                        </div>
+                        <div class="stat-card blue">
+                            <div class="stat-icon">💰</div>
+                            <div class="stat-info">
+                                <div class="stat-number">₹<span id="adminTotalRevenue">0</span></div>
+                                <div class="stat-label">Total Revenue</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="section-card">
+                        <h3>📌 Recent Booking Requests</h3>
+                        <div id="recentBookingsAdmin"></div>
+                    </div>
+                </div>
+
+                <!-- ADMIN BOOKINGS -->
+                <div id="adminBookings" class="tab-content hidden">
+                    <div class="page-header">
+                        <h1>📦 All Booking Requests</h1>
+                        <p>Manage and approve customer bookings</p>
+                    </div>
+                    
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Order ID</th>
+                                    <th>Customer</th>
+                                    <th>Cylinder</th>
+                                    <th>Date</th>
+                                    <th>Amount</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="adminBookingsTable">
+                                <tr>
+                                    <td colspan="7" class="empty-state">No bookings found</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- ADMIN USERS -->
+                <div id="adminUsers" class="tab-content hidden">
+                    <div class="page-header">
+                        <h1>👥 Registered Users</h1>
+                        <p>View and manage all system users</p>
+                    </div>
+                    
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>User ID</th>
+                                    <th>Name</th>
+                                    <th>Email</th>
+                                    <th>Phone</th>
+                                    <th>Total Bookings</th>
+                                    <th>Total Spent</th>
+                                    <th>Joined</th>
+                                </tr>
+                            </thead>
+                            <tbody id="adminUsersTable">
+                                <tr>
+                                    <td colspan="7" class="empty-state">No users found</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
